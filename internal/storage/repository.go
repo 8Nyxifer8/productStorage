@@ -1,19 +1,22 @@
 package storage
 
-type Rerposetory[T any] struct{
+// структура котрая хранит слайс объектов любого типа Т.
+type Rerposetory[T any] struct {
 	items []T
 }
-
-func NewRepository[T any]() *Rerposetory[T]{
+//создаётся экземпляр хранилища
+func NewRepository[T any]() *Rerposetory[T] {
 	return &Rerposetory[T]{
-		items: make([]T, 0),
+		items: make([]T, 0), // здесь создаётся путсой слайс
 	}
 }
 
-func (r *Rerposetory[T]) Add(item T){
+// Add добавляет переданный элемент item типа T в конец слайса items.
+func (r *Rerposetory[T]) Add(item T) {
 	r.items = append(r.items, item)
 }
 
-func (r *Rerposetory[T]) GetAll() []T{
+// GetAll возвращает весь список элементов, накопленных в хранилище.
+func (r *Rerposetory[T]) GetAll() []T {
 	return r.items
 }
